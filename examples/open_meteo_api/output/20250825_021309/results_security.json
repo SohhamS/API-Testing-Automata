@@ -1,0 +1,114 @@
+{
+  "results": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature' OR 1=1--"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature' OR 1=1--"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=temperature%27+OR+1%3D1--",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 631,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "<script>alert('XSS')</script>"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "<script>alert('XSS')</script>"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 585,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "../../../../etc/passwd"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "../../../../etc/passwd"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 627,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "file:///app/config.json"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "file:///app/config.json"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=file%3A%2F%2F%2Fapp%2Fconfig.json",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 638,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature; whoami"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature; whoami"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=temperature%3B+whoami",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 583,
+      "category": "security"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "testcases": [
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json' OR 1=1--"
+      },
+      "description": "Attempt SQL injection in the 'format' string parameter."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'lang' string parameter."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'format' string parameter."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": "file:///app/secrets.yml"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) to read a local file via the 'lang' parameter."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json; ls -la"
+      },
+      "description": "Attempt command injection using shell characters in the 'format' string parameter."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Brussels' OR 1=1--"
+      },
+      "description": "Attempt SQL injection in the 'station' string parameter."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'id' string parameter."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "lang": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'lang' string parameter."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Ghent",
+        "format": "http://169.254.169.254/latest/meta-data/"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) via the 'format' parameter to access cloud metadata."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Namur",
+        "arrdep": "departure; whoami"
+      },
+      "description": "Attempt command injection using shell characters in the 'arrdep' string parameter."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brussels' OR 1=1--",
+        "to": "Anywhere"
+      },
+      "description": "Attempt SQL injection in the 'from' string parameter."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Ghent",
+        "to": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'to' string parameter."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "lang": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'lang' string parameter."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Namur",
+        "to": "Li\u00e8ge",
+        "format": "file:///app/config.yml"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) to read a local file via the 'format' parameter."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brugge",
+        "to": "Ostend",
+        "typeOfTransport": "train; ls -la /"
+      },
+      "description": "Attempt command injection using shell characters in the 'typeOfTransport' string parameter."
+    }
+  ]
+}

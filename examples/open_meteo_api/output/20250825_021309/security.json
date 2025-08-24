@@ -1,0 +1,49 @@
+{
+  "testcases": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature' OR 1=1--"
+      },
+      "description": "Attempt SQL injection in the 'current' string parameter."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'current' string parameter."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'current' string parameter."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "file:///app/config.json"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) to read a local file via the 'current' parameter."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature; whoami"
+      },
+      "description": "Attempt command injection using shell characters in the 'current' string parameter."
+    }
+  ]
+}

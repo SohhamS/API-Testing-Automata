@@ -1,0 +1,54 @@
+{
+  "name": "Open-Meteo Weather API",
+  "version": "1.0.0",
+  "description": "API for current weather data from Open-Meteo.com",
+  "base_url": "https://api.open-meteo.com/v1/forecast",
+  "auth": {
+    "type": "none"
+  },
+  "api": [
+    {
+      "name": "get_current_weather",
+      "endpoint": "/",
+      "method": "GET",
+      "description": "Get current weather data for a specified geographical coordinate.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "format": "float",
+            "description": "Latitude (e.g., 46.9481)"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "float",
+            "description": "Longitude (e.g., 7.4474)"
+          },
+          "current": {
+            "type": "string",
+            "description": "Comma separated list of weather variables (e.g., temperature_2m,relative_humidity_2m)"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "latitude": {"type": "number"},
+          "longitude": {"type": "number"},
+          "generationtime_ms": {"type": "number"},
+          "utc_offset_seconds": {"type": "integer"},
+          "timezone": {"type": "string"},
+          "timezone_abbreviation": {"type": "string"},
+          "elevation": {"type": "number"},
+          "current_units": {"type": "object"},
+          "current": {"type": "object"}
+        }
+      }
+    }
+  ]
+} 

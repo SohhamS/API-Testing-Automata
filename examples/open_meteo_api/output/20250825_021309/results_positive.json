@@ -1,0 +1,177 @@
+{
+  "results": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation"
+      },
+      "payload_sanitized": {
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation"
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 40.710335,
+          "longitude": -73.99309,
+          "generationtime_ms": 0.03826618194580078,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 32.0,
+          "current_units": {
+            "time": "iso8601",
+            "interval": "seconds",
+            "temperature_2m": "\u00b0C",
+            "relative_humidity_2m": "%",
+            "apparent_temperature": "\u00b0C",
+            "precipitation": "mm"
+          },
+          "current": {
+            "time": "2025-08-24T20:30",
+            "interval": 900,
+            "temperature_2m": 25.9,
+            "relative_humidity_2m": 64,
+            "apparent_temperature": 25.9,
+            "precipitation": 0.0
+          }
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 711,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 34.0522,
+        "longitude": -118.2437
+      },
+      "payload_sanitized": {
+        "latitude": 34.0522,
+        "longitude": -118.2437
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 34.060257,
+          "longitude": -118.23433,
+          "generationtime_ms": 0.001430511474609375,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 91.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 637,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 90.0,
+        "longitude": 180.0
+      },
+      "payload_sanitized": {
+        "latitude": 90.0,
+        "longitude": 180.0
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 90.0,
+          "longitude": 179.625,
+          "generationtime_ms": 0.00095367431640625,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 0.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 667,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": -90.0,
+        "longitude": -180.0
+      },
+      "payload_sanitized": {
+        "latitude": -90.0,
+        "longitude": -180.0
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": -89.875,
+          "longitude": -180.0,
+          "generationtime_ms": 0.0008344650268554688,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 2775.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 614,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "payload_sanitized": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 0.0,
+          "longitude": 0.0,
+          "generationtime_ms": 0.0013113021850585938,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 0.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 598,
+      "category": "positive"
+    }
+  ]
+}

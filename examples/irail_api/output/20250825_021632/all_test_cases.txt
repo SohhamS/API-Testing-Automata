@@ -1,0 +1,435 @@
+Test cases for API: iRail API (1.0.0)
+Generated on: Mon Aug 25 02:16:32 2025
+
+### Endpoint: get_stations
+Prompt: You are generating API payload test cases.
+Endpoint: get_stations (GET /stations/)
+Description: Retrieve all stations.
+Required parameters: []
+Optional parameters: ['format', 'lang']
+Return STRICT JSON with this exact schema: {
+  "positive": [ { "payload": <object>, "description": <string> }, ... ],
+  "negative": [ { "payload": <object>, "description": <string> }, ... ],
+  "security": [ { "payload": <object>, "description": <string> }, ... ]
+}.
+Guidelines:
+- positive: include at least 5 cases: (1) all required+optional with valid realistic values; (2) only required params; (3) valid boundary values when applicable; (4) alternative valid combinations; (5) typical real-world payload.
+- negative: include at least 5 cases: (1) missing one required param; (2) missing multiple required params; (3) wrong type for at least one required param; (4) invalid enum/out-of-range; (5) extra unexpected field.
+- security: include at least 5 cases: SQL injection strings, XSS payloads, path traversal (e.g., ../../etc/passwd), SSRF via URL fields (e.g., file:/// etc.), command injection characters. Target only relevant string/URL fields.
+- Use realistic values and ensure each payload is a complete object.
+- Only output valid JSON. Do not call tools.
+
+Schema hints per field:
+- For 'format' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'lang' (string): test SQLi/XSS/path traversal/SSRF inputs.
+
+Response JSON:
+{
+  "positive": [
+    {
+      "payload": {
+        "format": "json",
+        "lang": "en-US"
+      },
+      "description": "Request with all optional parameters using common valid values."
+    },
+    {
+      "payload": {},
+      "description": "Request with no parameters, as none are required. This is a typical real-world payload."
+    },
+    {
+      "payload": {
+        "format": "xml"
+      },
+      "description": "Request with only the 'format' parameter specified."
+    },
+    {
+      "payload": {
+        "lang": "fr"
+      },
+      "description": "Request with only the 'lang' parameter specified."
+    },
+    {
+      "payload": {
+        "format": "json",
+        "lang": "es"
+      },
+      "description": "Alternative valid combination of optional parameters."
+    }
+  ],
+  "negative": [
+    {
+      "payload": {
+        "station_id": 12345
+      },
+      "description": "Request with an extra, unexpected parameter 'station_id'."
+    },
+    {
+      "payload": {
+        "format": 123
+      },
+      "description": "Request with the wrong data type for 'format' (number instead of string)."
+    },
+    {
+      "payload": {
+        "lang": true
+      },
+      "description": "Request with the wrong data type for 'lang' (boolean instead of string)."
+    },
+    {
+      "payload": {
+        "format": "invalid-format"
+      },
+      "description": "Request with an unrecognized value for the 'format' parameter."
+    },
+    {
+      "payload": {
+        "format": "json",
+        "lang": [
+          "en",
+          "fr"
+        ]
+      },
+      "description": "Request with the wrong data type for 'lang' (array instead of string)."
+    }
+  ],
+  "security": [
+    {
+      "payload": {
+        "format": "json' OR 1=1--"
+      },
+      "description": "Attempt SQL injection in the 'format' string parameter."
+    },
+    {
+      "payload": {
+        "lang": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'lang' string parameter."
+    },
+    {
+      "payload": {
+        "format": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'format' string parameter."
+    },
+    {
+      "payload": {
+        "lang": "file:///app/secrets.yml"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) to read a local file via the 'lang' parameter."
+    },
+    {
+      "payload": {
+        "format": "json; ls -la"
+      },
+      "description": "Attempt command injection using shell characters in the 'format' string parameter."
+    }
+  ]
+}
+
+### Endpoint: get_liveboard
+Prompt: You are generating API payload test cases.
+Endpoint: get_liveboard (GET /liveboard/)
+Description: Retrieve a liveboard for a station (arrivals or departures).
+Required parameters: []
+Optional parameters: ['station', 'id', 'date', 'time', 'arrdep', 'lang', 'format', 'alerts']
+Return STRICT JSON with this exact schema: {
+  "positive": [ { "payload": <object>, "description": <string> }, ... ],
+  "negative": [ { "payload": <object>, "description": <string> }, ... ],
+  "security": [ { "payload": <object>, "description": <string> }, ... ]
+}.
+Guidelines:
+- positive: include at least 5 cases: (1) all required+optional with valid realistic values; (2) only required params; (3) valid boundary values when applicable; (4) alternative valid combinations; (5) typical real-world payload.
+- negative: include at least 5 cases: (1) missing one required param; (2) missing multiple required params; (3) wrong type for at least one required param; (4) invalid enum/out-of-range; (5) extra unexpected field.
+- security: include at least 5 cases: SQL injection strings, XSS payloads, path traversal (e.g., ../../etc/passwd), SSRF via URL fields (e.g., file:/// etc.), command injection characters. Target only relevant string/URL fields.
+- Use realistic values and ensure each payload is a complete object.
+- Only output valid JSON. Do not call tools.
+
+Schema hints per field:
+- For 'station' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'id' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'date' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'time' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'arrdep' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'lang' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'format' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'alerts' (boolean): test non-boolean representations (e.g., 'yes', 2).
+
+Response JSON:
+{
+  "positive": [
+    {
+      "payload": {
+        "station": "Brussels-Central",
+        "id": "BE.NMBS.008813003",
+        "date": "250825",
+        "time": "1430",
+        "arrdep": "departure",
+        "lang": "en",
+        "format": "json",
+        "alerts": true
+      },
+      "description": "Request with all optional parameters using valid, realistic values for departures from Brussels-Central."
+    },
+    {
+      "payload": {},
+      "description": "Request with no parameters, which should return a default liveboard as no parameters are required."
+    },
+    {
+      "payload": {
+        "station": "Ghent-Sint-Pieters",
+        "arrdep": "arrival"
+      },
+      "description": "Typical real-world payload: requesting arrivals for a station by name."
+    },
+    {
+      "payload": {
+        "id": "BE.NMBS.008821006",
+        "lang": "nl",
+        "alerts": false
+      },
+      "description": "Alternative valid combination: request by station ID with a specific language and alerts disabled."
+    },
+    {
+      "payload": {
+        "station": "Antwerp-Central",
+        "date": "260825",
+        "time": "0001"
+      },
+      "description": "Request using boundary values for time (just after midnight) for the next day."
+    }
+  ],
+  "negative": [
+    {
+      "payload": {
+        "station": "Brussels-Midi",
+        "arrdep": "sideways"
+      },
+      "description": "Request with an invalid value for the 'arrdep' parameter, which should be 'arrival' or 'departure'."
+    },
+    {
+      "payload": {
+        "id": "BE.NMBS.008814001",
+        "alerts": "yes"
+      },
+      "description": "Request with the wrong data type for 'alerts' (string instead of boolean)."
+    },
+    {
+      "payload": {
+        "station": "Leuven",
+        "vehicle": "train"
+      },
+      "description": "Request with an extra, unexpected parameter 'vehicle'."
+    },
+    {
+      "payload": {
+        "id": "BE.NMBS.008866001",
+        "date": "2025-08-25"
+      },
+      "description": "Request with an invalid format for the 'date' parameter (YYYY-MM-DD instead of DDMMYY)."
+    },
+    {
+      "payload": {
+        "station": "Li\u00e8ge-Guillemins",
+        "time": 1500
+      },
+      "description": "Request with the wrong data type for 'time' (number instead of string)."
+    }
+  ],
+  "security": [
+    {
+      "payload": {
+        "station": "Brussels' OR 1=1--"
+      },
+      "description": "Attempt SQL injection in the 'station' string parameter."
+    },
+    {
+      "payload": {
+        "id": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'id' string parameter."
+    },
+    {
+      "payload": {
+        "lang": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'lang' string parameter."
+    },
+    {
+      "payload": {
+        "station": "Ghent",
+        "format": "http://169.254.169.254/latest/meta-data/"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) via the 'format' parameter to access cloud metadata."
+    },
+    {
+      "payload": {
+        "station": "Namur",
+        "arrdep": "departure; whoami"
+      },
+      "description": "Attempt command injection using shell characters in the 'arrdep' string parameter."
+    }
+  ]
+}
+
+### Endpoint: get_connections
+Prompt: You are generating API payload test cases.
+Endpoint: get_connections (GET /connections/)
+Description: Retrieve routes between two stations, including realtime delays.
+Required parameters: ['from', 'to']
+Optional parameters: ['date', 'time', 'timesel', 'lang', 'format', 'typeOfTransport', 'alerts', 'results']
+Return STRICT JSON with this exact schema: {
+  "positive": [ { "payload": <object>, "description": <string> }, ... ],
+  "negative": [ { "payload": <object>, "description": <string> }, ... ],
+  "security": [ { "payload": <object>, "description": <string> }, ... ]
+}.
+Guidelines:
+- positive: include at least 5 cases: (1) all required+optional with valid realistic values; (2) only required params; (3) valid boundary values when applicable; (4) alternative valid combinations; (5) typical real-world payload.
+- negative: include at least 5 cases: (1) missing one required param; (2) missing multiple required params; (3) wrong type for at least one required param; (4) invalid enum/out-of-range; (5) extra unexpected field.
+- security: include at least 5 cases: SQL injection strings, XSS payloads, path traversal (e.g., ../../etc/passwd), SSRF via URL fields (e.g., file:/// etc.), command injection characters. Target only relevant string/URL fields.
+- Use realistic values and ensure each payload is a complete object.
+- Only output valid JSON. Do not call tools.
+
+Schema hints per field:
+- For 'from' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'to' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'date' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'time' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'timesel' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'lang' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'format' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'typeOfTransport' (string): test SQLi/XSS/path traversal/SSRF inputs.
+- For 'alerts' (boolean): test non-boolean representations (e.g., 'yes', 2).
+- For 'results' (integer): test out-of-range and wrong-type (string) values.
+
+Response JSON:
+{
+  "positive": [
+    {
+      "payload": {
+        "from": "Brussels-Central",
+        "to": "Antwerp-Central",
+        "date": "250825",
+        "time": "1500",
+        "timesel": "departure",
+        "lang": "en",
+        "format": "json",
+        "typeOfTransport": "trains,bus",
+        "alerts": true,
+        "results": 5
+      },
+      "description": "Request with all required and optional parameters for a specific trip."
+    },
+    {
+      "payload": {
+        "from": "Ghent-Sint-Pieters",
+        "to": "Brugge"
+      },
+      "description": "Request with only the required parameters ('from' and 'to')."
+    },
+    {
+      "payload": {
+        "from": "Li\u00e8ge-Guillemins",
+        "to": "Namur",
+        "time": "2359",
+        "results": 1
+      },
+      "description": "Request using boundary values for time (last minute of the day) and results (minimum)."
+    },
+    {
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "date": "260825",
+        "timesel": "arrival",
+        "lang": "nl"
+      },
+      "description": "Alternative valid combination: planning a trip for tomorrow to arrive at a certain time, in Dutch."
+    },
+    {
+      "payload": {
+        "from": "Charleroi-Central",
+        "to": "Brussels-Midi",
+        "timesel": "departure"
+      },
+      "description": "Typical real-world payload to find the next available connections from one station to another."
+    }
+  ],
+  "negative": [
+    {
+      "payload": {
+        "from": "Antwerp-Central"
+      },
+      "description": "Request missing one required parameter: 'to'."
+    },
+    {
+      "payload": {},
+      "description": "Request missing all required parameters ('from' and 'to')."
+    },
+    {
+      "payload": {
+        "from": "Ghent-Sint-Pieters",
+        "to": "Brugge",
+        "results": "six"
+      },
+      "description": "Request with the wrong data type for 'results' (string instead of integer)."
+    },
+    {
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "timesel": "whenever"
+      },
+      "description": "Request with an invalid value for the 'timesel' parameter, which should be 'departure' or 'arrival'."
+    },
+    {
+      "payload": {
+        "from": "Brussels-Airport-Zaventem",
+        "to": "Brussels-Central",
+        "via": "Brussels-North"
+      },
+      "description": "Request with an extra, unexpected parameter 'via'."
+    }
+  ],
+  "security": [
+    {
+      "payload": {
+        "from": "Brussels' OR 1=1--",
+        "to": "Anywhere"
+      },
+      "description": "Attempt SQL injection in the 'from' string parameter."
+    },
+    {
+      "payload": {
+        "from": "Ghent",
+        "to": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'to' string parameter."
+    },
+    {
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "lang": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'lang' string parameter."
+    },
+    {
+      "payload": {
+        "from": "Namur",
+        "to": "Li\u00e8ge",
+        "format": "file:///app/config.yml"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) to read a local file via the 'format' parameter."
+    },
+    {
+      "payload": {
+        "from": "Brugge",
+        "to": "Ostend",
+        "typeOfTransport": "train; ls -la /"
+      },
+      "description": "Attempt command injection using shell characters in the 'typeOfTransport' string parameter."
+    }
+  ]
+}
+

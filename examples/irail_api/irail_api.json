@@ -1,0 +1,137 @@
+{
+    "name": "iRail API",
+    "version": "1.0.0",
+    "description": "API for Belgian railway data: stations, liveboards and connections",
+    "base_url": "https://api.irail.be",
+    "auth": {
+        "type": "none"
+    },
+    "api": [
+        {
+            "name": "get_stations",
+            "endpoint": "/stations/",
+            "method": "GET",
+            "description": "Retrieve all stations.",
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "format": {
+                        "type": "string",
+                        "enum": ["xml", "json", "jsonp"],
+                        "default": "xml",
+                        "description": "Response format"
+                    },
+                    "lang": {
+                        "type": "string",
+                        "enum": ["nl", "fr", "en", "de"],
+                        "default": "en",
+                        "description": "Language for text fields"
+                    }
+                }
+            },
+            "output_schema": {
+                "type": "object",
+                "properties": {
+                    "version": {"type": "string"},
+                    "timestamp": {"type": "number"},
+                    "station": {
+                        "type": "object",
+                        "properties": {
+                            "id": {"type": "string", "description": "iRail station id"},
+                            "@id": {"type": "string"},
+                            "locationX": {"type": "number", "description": "Longitude"},
+                            "locationY": {"type": "number", "description": "Latitude"},
+                            "standardname": {"type": "string"},
+                            "name": {"type": "string"}
+                        },
+                        "required": ["id", "@id", "locationX", "locationY", "standardname", "name"]
+                    }
+                },
+                "required": ["version", "timestamp", "station"]
+            }
+        },
+        {
+            "name": "get_liveboard",
+            "endpoint": "/liveboard/",
+            "method": "GET",
+            "description": "Retrieve a liveboard for a station (arrivals or departures).",
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "station": {"type": "string", "description": "Station name"},
+                    "id": {"type": "string", "description": "Station id (e.g., BE.NMBS.008892007)"},
+                    "date": {"type": "string", "description": "Date in ddmmyy"},
+                    "time": {"type": "string", "description": "Time in hhmm"},
+                    "arrdep": {"type": "string", "enum": ["departure", "arrival"], "default": "departure"},
+                    "lang": {"type": "string", "enum": ["nl", "fr", "en", "de"], "default": "en"},
+                    "format": {"type": "string", "enum": ["xml", "json", "jsonp"], "default": "xml"},
+                    "alerts": {"type": "boolean", "default": false}
+                },
+                "anyOf": [
+                    {"required": ["station"]},
+                    {"required": ["id"]}
+                ]
+            },
+            "output_schema": {
+                "type": "object",
+                "properties": {
+                    "version": {"type": "string"},
+                    "timestamp": {"type": "number"},
+                    "station": {"type": "string"},
+                    "stationinfo": {
+                        "type": "object",
+                        "properties": {
+                            "id": {"type": "string"},
+                            "@id": {"type": "string"},
+                            "locationX": {"type": "number"},
+                            "locationY": {"type": "number"},
+                            "standardname": {"type": "string"},
+                            "name": {"type": "string"}
+                        },
+                        "required": ["id", "@id", "locationX", "locationY", "standardname", "name"]
+                    },
+                    "departures": {
+                        "type": "object",
+                        "properties": {
+                            "number": {"type": "number"},
+                            "departure": {"type": "array"}
+                        },
+                        "required": ["number"]
+                    }
+                },
+                "required": ["version", "timestamp", "station", "departures"]
+            }
+        },
+        {
+            "name": "get_connections",
+            "endpoint": "/connections/",
+            "method": "GET",
+            "description": "Retrieve routes between two stations, including realtime delays.",
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "from": {"type": "string", "description": "Origin station name"},
+                    "to": {"type": "string", "description": "Destination station name"},
+                    "date": {"type": "string", "description": "Date in ddmmyy"},
+                    "time": {"type": "string", "description": "Time in hhmm"},
+                    "timesel": {"type": "string", "enum": ["departure", "arrival"], "default": "departure"},
+                    "lang": {"type": "string", "enum": ["nl", "fr", "en", "de"], "default": "en"},
+                    "format": {"type": "string", "enum": ["xml", "json", "jsonp"], "default": "xml"},
+                    "typeOfTransport": {"type": "string", "description": "Type of transport; 'automatic' lets API decide"},
+                    "alerts": {"type": "boolean"},
+                    "results": {"type": "integer"}
+                },
+                "required": ["from", "to"]
+            },
+            "output_schema": {
+                "type": "object",
+                "properties": {
+                    "version": {"type": "string"},
+                    "timestamp": {"type": "number"},
+                    "connection": {"type": "array"}
+                },
+                "required": ["version", "timestamp", "connection"]
+            }
+        }
+    ]
+} 

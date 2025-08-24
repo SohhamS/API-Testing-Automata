@@ -1,0 +1,41 @@
+{
+  "testcases": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 48.8566
+      },
+      "description": "Request missing one required parameter: 'longitude'."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {},
+      "description": "Request missing all required parameters."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": "not-a-number",
+        "longitude": -0.1278
+      },
+      "description": "Request with the wrong data type for a required parameter ('latitude' as string)."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 90.1,
+        "longitude": 50.0
+      },
+      "description": "Request with an out-of-range value for 'latitude' (must be between -90 and 90)."
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "timezone": "GMT"
+      },
+      "description": "Request with an extra, unexpected parameter 'timezone'."
+    }
+  ]
+}

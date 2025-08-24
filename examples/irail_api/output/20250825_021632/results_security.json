@@ -1,0 +1,306 @@
+{
+  "results": [
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json' OR 1=1--"
+      },
+      "payload_sanitized": {
+        "format": "json' OR 1=1--"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/stations/?format=json%27+OR+1%3D1--",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 883,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": "<script>alert('XSS')</script>"
+      },
+      "payload_sanitized": {
+        "lang": "<script>alert('XSS')</script>"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/stations/?lang=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1808,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "../../../../etc/passwd"
+      },
+      "payload_sanitized": {
+        "format": "../../../../etc/passwd"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/stations/?format=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 894,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": "file:///app/secrets.yml"
+      },
+      "payload_sanitized": {
+        "lang": "file:///app/secrets.yml"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/stations/?lang=file%3A%2F%2F%2Fapp%2Fsecrets.yml",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1746,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json; ls -la"
+      },
+      "payload_sanitized": {
+        "format": "json; ls -la"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/stations/?format=json%3B+ls+-la",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1757,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Brussels' OR 1=1--"
+      },
+      "payload_sanitized": {
+        "station": "Brussels' OR 1=1--"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 404 Client Error: Not Found for url: https://api.irail.be/v1/liveboard/?station=Brussels%27+OR+1%3D1--",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1772,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "<script>alert('XSS')</script>"
+      },
+      "payload_sanitized": {
+        "id": "<script>alert('XSS')</script>"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 404 Client Error: Not Found for url: https://api.irail.be/v1/liveboard/?id=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1738,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "lang": "../../../../etc/passwd"
+      },
+      "payload_sanitized": {
+        "lang": "../../../../etc/passwd"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/liveboard/?lang=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1764,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Ghent",
+        "format": "http://169.254.169.254/latest/meta-data/"
+      },
+      "payload_sanitized": {
+        "station": "Ghent",
+        "format": "http://169.254.169.254/latest/meta-data/"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/liveboard/?station=Ghent&format=http%3A%2F%2F169.254.169.254%2Flatest%2Fmeta-data%2F",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1732,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Namur",
+        "arrdep": "departure; whoami"
+      },
+      "payload_sanitized": {
+        "station": "Namur",
+        "arrdep": "departure; whoami"
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "content": "<liveboard version=\"1.3\" timestamp=\"1756068523\"><station URI=\"http://irail.be/stations/NMBS/008863008\" id=\"BE.NMBS.008863008\" locationX=\"4.86222\" locationY=\"50.468794\" standardname=\"Namur\">Namur</station><departures number=\"0\"></departures></liveboard>",
+          "status_code": 200
+        },
+        "endpoint": "get_liveboard",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 1688,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brussels' OR 1=1--",
+        "to": "Anywhere"
+      },
+      "payload_sanitized": {
+        "from_": "Brussels' OR 1=1--",
+        "to": "Anywhere"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 404 Client Error: Not Found for url: https://api.irail.be/v1/connections/?from=Brussels%27+OR+1%3D1--&to=Anywhere",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1818,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Ghent",
+        "to": "<script>alert('XSS')</script>"
+      },
+      "payload_sanitized": {
+        "from_": "Ghent",
+        "to": "<script>alert('XSS')</script>"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 404 Client Error: Not Found for url: https://api.irail.be/v1/connections/?from=Ghent&to=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1884,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "lang": "../../../../etc/passwd"
+      },
+      "payload_sanitized": {
+        "from_": "Leuven",
+        "to": "Mechelen",
+        "lang": "../../../../etc/passwd"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/connections/?from=Leuven&to=Mechelen&lang=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1746,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Namur",
+        "to": "Li\u00e8ge",
+        "format": "file:///app/config.yml"
+      },
+      "payload_sanitized": {
+        "from_": "Namur",
+        "to": "Li\u00e8ge",
+        "format": "file:///app/config.yml"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/connections/?from=Namur&to=Li%C3%A8ge&format=file%3A%2F%2F%2Fapp%2Fconfig.yml",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1836,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brugge",
+        "to": "Ostend",
+        "typeOfTransport": "train; ls -la /"
+      },
+      "payload_sanitized": {
+        "from_": "Brugge",
+        "to": "Ostend",
+        "typeOfTransport": "train; ls -la /"
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "content": "<connections version=\"1.3\" timestamp=\"1756068533\"><connection id=\"0\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-24T22:53:00\">1756068780</time><vehicle shortname=\"IC 2343\" number=\"2343\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2343\">BE.NMBS.IC2343</vehicle><platform normal=\"1\">8</platform><stops number=\"0\"></stops><departureConnection>http://irail.be/connections/8891009/20250824/IC2343</departureConnection><direction><![CDATA[Ostend]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-24T23:07:00\">1756069620</time><vehicle shortname=\"IC 2343\" number=\"2343\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2343\">BE.NMBS.IC2343</vehicle><platform normal=\"1\">9</platform><direction><![CDATA[Ostend]]></direction><departureConnection>http://irail.be/connections/8891702/20250824/IC2343</departureConnection></arrival><duration>840</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"1\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-24T23:03:00\">1756069380</time><vehicle shortname=\"IC 543\" number=\"543\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC543\">BE.NMBS.IC543</vehicle><platform normal=\"1\">10</platform><stops number=\"0\"></stops><departureConnection>http://irail.be/connections/8891009/20250824/IC543</departureConnection><direction><![CDATA[Ostend]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-24T23:15:00\">1756070100</time><vehicle shortname=\"IC 543\" number=\"543\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC543\">BE.NMBS.IC543</vehicle><platform normal=\"1\">6</platform><direction><![CDATA[Ostend]]></direction><departureConnection>http://irail.be/connections/8891702/20250824/IC543</departureConnection></arrival><duration>720</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"2\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-25T00:03:00\">1756072980</time><vehicle shortname=\"IC 544\" number=\"544\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC544\">BE.NMBS.IC544</vehicle><platform normal=\"1\">10</platform><stops number=\"0\"></stops><departureConnection>http://irail.be/connections/8891009/20250825/IC544</departureConnection><direction><![CDATA[Ostend]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-25T00:15:00\">1756073700</time><vehicle shortname=\"IC 544\" number=\"544\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC544\">BE.NMBS.IC544</vehicle><platform normal=\"1\">3</platform><direction><![CDATA[Ostend]]></direction><departureConnection>http://irail.be/connections/8891702/20250825/IC544</departureConnection></arrival><duration>720</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"3\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-25T01:29:00\">1756078140</time><vehicle shortname=\"IC 545\" number=\"545\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC545\">BE.NMBS.IC545</vehicle><platform normal=\"1\">10</platform><stops number=\"0\"></stops><departureConnection>http://irail.be/connections/8891009/20250825/IC545</departureConnection><direction><![CDATA[Ostend]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-25T01:42:00\">1756078920</time><vehicle shortname=\"IC 545\" number=\"545\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC545\">BE.NMBS.IC545</vehicle><platform normal=\"1\">3</platform><direction><![CDATA[Ostend]]></direction><departureConnection>http://irail.be/connections/8891702/20250825/IC545</departureConnection></arrival><duration>780</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"4\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-25T05:49:00\">1756093740</time><vehicle shortname=\"IC 2326\" number=\"2326\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2326\">BE.NMBS.IC2326</vehicle><platform normal=\"1\">8</platform><stops number=\"0\"></stops><departureConnection>http://irail.be/connections/8891009/20250825/IC2326</departureConnection><direction><![CDATA[Ostend]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-25T06:03:00\">1756094580</time><vehicle shortname=\"IC 2326\" number=\"2326\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2326\">BE.NMBS.IC2326</vehicle><platform normal=\"1\">5</platform><direction><![CDATA[Ostend]]></direction><departureConnection>http://irail.be/connections/8891702/20250825/IC2326</departureConnection></arrival><duration>840</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"5\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-25T06:05:00\">1756094700</time><vehicle shortname=\"IC 826\" number=\"826\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC826\">BE.NMBS.IC826</vehicle><platform normal=\"1\">8</platform><stops number=\"0\"></stops><departureConnection>http://irail.be/connections/8891009/20250825/IC826</departureConnection><direction><![CDATA[Ostend]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-25T06:19:00\">1756095540</time><vehicle shortname=\"IC 826\" number=\"826\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC826\">BE.NMBS.IC826</vehicle><platform normal=\"1\">9</platform><direction><![CDATA[Ostend]]></direction><departureConnection>http://irail.be/connections/8891702/20250825/IC826</departureConnection></arrival><duration>840</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection></connections>",
+          "status_code": 200
+        },
+        "endpoint": "get_connections",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 1926,
+      "category": "security"
+    }
+  ]
+}

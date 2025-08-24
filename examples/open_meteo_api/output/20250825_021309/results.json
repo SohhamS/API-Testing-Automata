@@ -1,0 +1,385 @@
+{
+  "positive": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation"
+      },
+      "payload_sanitized": {
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation"
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 40.710335,
+          "longitude": -73.99309,
+          "generationtime_ms": 0.03826618194580078,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 32.0,
+          "current_units": {
+            "time": "iso8601",
+            "interval": "seconds",
+            "temperature_2m": "\u00b0C",
+            "relative_humidity_2m": "%",
+            "apparent_temperature": "\u00b0C",
+            "precipitation": "mm"
+          },
+          "current": {
+            "time": "2025-08-24T20:30",
+            "interval": 900,
+            "temperature_2m": 25.9,
+            "relative_humidity_2m": 64,
+            "apparent_temperature": 25.9,
+            "precipitation": 0.0
+          }
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 711,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 34.0522,
+        "longitude": -118.2437
+      },
+      "payload_sanitized": {
+        "latitude": 34.0522,
+        "longitude": -118.2437
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 34.060257,
+          "longitude": -118.23433,
+          "generationtime_ms": 0.001430511474609375,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 91.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 637,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 90.0,
+        "longitude": 180.0
+      },
+      "payload_sanitized": {
+        "latitude": 90.0,
+        "longitude": 180.0
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 90.0,
+          "longitude": 179.625,
+          "generationtime_ms": 0.00095367431640625,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 0.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 667,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": -90.0,
+        "longitude": -180.0
+      },
+      "payload_sanitized": {
+        "latitude": -90.0,
+        "longitude": -180.0
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": -89.875,
+          "longitude": -180.0,
+          "generationtime_ms": 0.0008344650268554688,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 2775.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 614,
+      "category": "positive"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "payload_sanitized": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "latitude": 0.0,
+          "longitude": 0.0,
+          "generationtime_ms": 0.0013113021850585938,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 0.0
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 598,
+      "category": "positive"
+    }
+  ],
+  "negative": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 48.8566
+      },
+      "payload_sanitized": {
+        "latitude": 48.8566
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=48.8566",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 617,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {},
+      "payload_sanitized": {},
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "content": "",
+          "status_code": 200
+        },
+        "endpoint": "get_current_weather",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 623,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": "not-a-number",
+        "longitude": -0.1278
+      },
+      "payload_sanitized": {
+        "latitude": "not-a-number",
+        "longitude": -0.1278
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: 'not-a-number' is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 90.1,
+        "longitude": 50.0
+      },
+      "payload_sanitized": {
+        "latitude": 90.1,
+        "longitude": 50.0
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=90.1&longitude=50.0",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 627,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "timezone": "GMT"
+      },
+      "payload_sanitized": {
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "timezone": "GMT"
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Error calling tool 'get_current_weather': 1 validation error for call[call_get_current_weather]\ntimezone\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='GMT', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/unexpected_keyword_argument",
+      "category": "negative"
+    }
+  ],
+  "security": [
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature' OR 1=1--"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature' OR 1=1--"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=temperature%27+OR+1%3D1--",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 631,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "<script>alert('XSS')</script>"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "<script>alert('XSS')</script>"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 585,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "../../../../etc/passwd"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "../../../../etc/passwd"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 627,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "file:///app/config.json"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "file:///app/config.json"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=file%3A%2F%2F%2Fapp%2Fconfig.json",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 638,
+      "category": "security"
+    },
+    {
+      "endpoint": "get_current_weather",
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature; whoami"
+      },
+      "payload_sanitized": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature; whoami"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.open-meteo.com/v1/forecast/?latitude=35.6895&longitude=139.6917&current=temperature%3B+whoami",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 583,
+      "category": "security"
+    }
+  ]
+}

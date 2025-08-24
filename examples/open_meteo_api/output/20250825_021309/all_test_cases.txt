@@ -1,0 +1,144 @@
+Test cases for API: Open-Meteo Weather API (1.0.0)
+Generated on: Mon Aug 25 02:13:09 2025
+
+### Endpoint: get_current_weather
+Prompt: You are generating API payload test cases.
+Endpoint: get_current_weather (GET /)
+Description: Get current weather data for a specified geographical coordinate.
+Required parameters: ['latitude', 'longitude']
+Optional parameters: ['current']
+Return STRICT JSON with this exact schema: {
+  "positive": [ { "payload": <object>, "description": <string> }, ... ],
+  "negative": [ { "payload": <object>, "description": <string> }, ... ],
+  "security": [ { "payload": <object>, "description": <string> }, ... ]
+}.
+Guidelines:
+- positive: include at least 5 cases: (1) all required+optional with valid realistic values; (2) only required params; (3) valid boundary values when applicable; (4) alternative valid combinations; (5) typical real-world payload.
+- negative: include at least 5 cases: (1) missing one required param; (2) missing multiple required params; (3) wrong type for at least one required param; (4) invalid enum/out-of-range; (5) extra unexpected field.
+- security: include at least 5 cases: SQL injection strings, XSS payloads, path traversal (e.g., ../../etc/passwd), SSRF via URL fields (e.g., file:/// etc.), command injection characters. Target only relevant string/URL fields.
+- Use realistic values and ensure each payload is a complete object.
+- Only output valid JSON. Do not call tools.
+
+Schema hints per field:
+- For 'latitude' (number): test out-of-range and wrong-type (string) values.
+- For 'longitude' (number): test out-of-range and wrong-type (string) values.
+- For 'current' (string): test SQLi/XSS/path traversal/SSRF inputs.
+
+Response JSON:
+{
+  "positive": [
+    {
+      "payload": {
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation"
+      },
+      "description": "Request with all required and optional parameters for a major city (New York City)."
+    },
+    {
+      "payload": {
+        "latitude": 34.0522,
+        "longitude": -118.2437
+      },
+      "description": "Request with only the required parameters (latitude and longitude)."
+    },
+    {
+      "payload": {
+        "latitude": 90.0,
+        "longitude": 180.0
+      },
+      "description": "Request using valid boundary values for latitude (North Pole) and longitude."
+    },
+    {
+      "payload": {
+        "latitude": -90.0,
+        "longitude": -180.0
+      },
+      "description": "Request using valid negative boundary values for latitude (South Pole) and longitude."
+    },
+    {
+      "payload": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "description": "Request using zero values for latitude and longitude (intersection of Equator and Prime Meridian)."
+    }
+  ],
+  "negative": [
+    {
+      "payload": {
+        "latitude": 48.8566
+      },
+      "description": "Request missing one required parameter: 'longitude'."
+    },
+    {
+      "payload": {},
+      "description": "Request missing all required parameters."
+    },
+    {
+      "payload": {
+        "latitude": "not-a-number",
+        "longitude": -0.1278
+      },
+      "description": "Request with the wrong data type for a required parameter ('latitude' as string)."
+    },
+    {
+      "payload": {
+        "latitude": 90.1,
+        "longitude": 50.0
+      },
+      "description": "Request with an out-of-range value for 'latitude' (must be between -90 and 90)."
+    },
+    {
+      "payload": {
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "timezone": "GMT"
+      },
+      "description": "Request with an extra, unexpected parameter 'timezone'."
+    }
+  ],
+  "security": [
+    {
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature' OR 1=1--"
+      },
+      "description": "Attempt SQL injection in the 'current' string parameter."
+    },
+    {
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "<script>alert('XSS')</script>"
+      },
+      "description": "Attempt Cross-Site Scripting (XSS) in the 'current' string parameter."
+    },
+    {
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "../../../../etc/passwd"
+      },
+      "description": "Attempt path traversal attack in the 'current' string parameter."
+    },
+    {
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "file:///app/config.json"
+      },
+      "description": "Attempt Server-Side Request Forgery (SSRF) to read a local file via the 'current' parameter."
+    },
+    {
+      "payload": {
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "current": "temperature; whoami"
+      },
+      "description": "Attempt command injection using shell characters in the 'current' string parameter."
+    }
+  ]
+}
+

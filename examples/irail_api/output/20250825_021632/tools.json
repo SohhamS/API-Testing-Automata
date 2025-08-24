@@ -1,0 +1,7 @@
+{
+  "tools": [
+    "get_stations",
+    "get_liveboard",
+    "get_connections"
+  ]
+}

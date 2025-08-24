@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "station_id": 12345
+      },
+      "payload_sanitized": {
+        "station_id": 12345
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Error calling tool 'get_stations': 1 validation error for call[call_get_stations]\nstation_id\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.11/v/unexpected_keyword_argument",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": 123
+      },
+      "payload_sanitized": {
+        "format": 123
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: 123 is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": true
+      },
+      "payload_sanitized": {
+        "lang": true
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: True is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "invalid-format"
+      },
+      "payload_sanitized": {
+        "format": "invalid-format"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/stations/?format=invalid-format",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1870,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json",
+        "lang": [
+          "en",
+          "fr"
+        ]
+      },
+      "payload_sanitized": {
+        "format": "json",
+        "lang": [
+          "en",
+          "fr"
+        ]
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: ['en', 'fr'] is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Brussels-Midi",
+        "arrdep": "sideways"
+      },
+      "payload_sanitized": {
+        "station": "Brussels-Midi",
+        "arrdep": "sideways"
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "content": "<liveboard version=\"1.3\" timestamp=\"1756068499\"><station URI=\"http://irail.be/stations/NMBS/008814001\" id=\"BE.NMBS.008814001\" locationX=\"4.336531\" locationY=\"50.835707\" standardname=\"Brussel-Zuid/Bruxelles-Midi\">Brussels-South/Brussels-Midi</station><departures number=\"23\"><departure id=\"0\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008811601\" id=\"BE.NMBS.008811601\" locationX=\"4.56936\" locationY=\"50.673667\" standardname=\"Ottignies\">Ottignies</station><time formatted=\"2025-08-24T22:48:00\">1756068480</time><vehicle shortname=\"S8 6571\" number=\"6571\" type=\"S8\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S86571\">BE.NMBS.S86571</vehicle><platform normal=\"1\">13</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S86571</departureConnection></departure><departure id=\"1\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008821006\" id=\"BE.NMBS.008821006\" locationX=\"4.421101\" locationY=\"51.2172\" standardname=\"Antwerpen-Centraal\">Antwerp-Central</station><time formatted=\"2025-08-24T22:49:00\">1756068540</time><vehicle shortname=\"S1 1972\" number=\"1972\" type=\"S1\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S11972\">BE.NMBS.S11972</vehicle><platform normal=\"1\">19</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S11972</departureConnection></departure><departure id=\"2\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008819406\" id=\"BE.NMBS.008819406\" locationX=\"4.482076\" locationY=\"50.896456\" standardname=\"Brussels Airport - Zaventem\">Brussels Airport - Zaventem</station><time formatted=\"2025-08-24T22:51:00\">1756068660</time><vehicle shortname=\"IC 1921\" number=\"1921\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC1921\">BE.NMBS.IC1921</vehicle><platform normal=\"1\">18</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC1921</departureConnection></departure><departure id=\"3\" delay=\"120\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008881000\" id=\"BE.NMBS.008881000\" locationX=\"3.942542\" locationY=\"50.453854\" standardname=\"Mons\">Mons</station><time formatted=\"2025-08-24T22:55:00\">1756068900</time><vehicle shortname=\"IC 3743\" number=\"3743\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3743\">BE.NMBS.IC3743</vehicle><platform normal=\"0\">19</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3743</departureConnection></departure><departure id=\"4\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008844503\" id=\"BE.NMBS.008844503\" locationX=\"5.975381\" locationY=\"50.659707\" standardname=\"Welkenraedt\">Welkenraedt</station><time formatted=\"2025-08-24T22:56:00\">1756068960</time><vehicle shortname=\"IC 521\" number=\"521\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC521\">BE.NMBS.IC521</vehicle><platform normal=\"1\">13</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC521</departureConnection></departure><departure id=\"5\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008821006\" id=\"BE.NMBS.008821006\" locationX=\"4.421101\" locationY=\"51.2172\" standardname=\"Antwerpen-Centraal\">Antwerp-Central</station><time formatted=\"2025-08-24T22:59:00\">1756069140</time><vehicle shortname=\"IC 3122\" number=\"3122\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3122\">BE.NMBS.IC3122</vehicle><platform normal=\"1\">20</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3122</departureConnection></departure><departure id=\"6\" delay=\"60\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008811007\" id=\"BE.NMBS.008811007\" locationX=\"4.378636\" locationY=\"50.878513\" standardname=\"Schaarbeek/Schaerbeek\">Schaarbeek/Schaerbeek</station><time formatted=\"2025-08-24T23:00:00\">1756069200</time><vehicle shortname=\"S2 3772\" number=\"3772\" type=\"S2\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S23772\">BE.NMBS.S23772</vehicle><platform normal=\"1\">15</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S23772</departureConnection></departure><departure id=\"7\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008893401\" id=\"BE.NMBS.008893401\" locationX=\"4.101427\" locationY=\"51.022781\" standardname=\"Dendermonde\">Dendermonde</station><time formatted=\"2025-08-24T23:02:00\">1756069320</time><vehicle shortname=\"S10 3893\" number=\"3893\" type=\"S10\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S103893\">BE.NMBS.S103893</vehicle><platform normal=\"1\">7</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S103893</departureConnection></departure><departure id=\"8\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008895000\" id=\"BE.NMBS.008895000\" locationX=\"4.039653\" locationY=\"50.942813\" standardname=\"Aalst\">Aalst</station><time formatted=\"2025-08-24T23:02:00\">1756069320</time><vehicle shortname=\"S10 2073\" number=\"2073\" type=\"S10\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S102073\">BE.NMBS.S102073</vehicle><platform normal=\"1\">3</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S102073</departureConnection></departure><departure id=\"9\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008872009\" id=\"BE.NMBS.008872009\" locationX=\"4.438567\" locationY=\"50.40471\" standardname=\"Charleroi-Central\">Charleroi-Central</station><time formatted=\"2025-08-24T23:05:00\">1756069500</time><vehicle shortname=\"IC 3143\" number=\"3143\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3143\">BE.NMBS.IC3143</vehicle><platform normal=\"1\">21</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3143</departureConnection></departure><departure id=\"10\" delay=\"540\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891702\" id=\"BE.NMBS.008891702\" locationX=\"2.925809\" locationY=\"51.228212\" standardname=\"Oostende\">Ostend</station><time formatted=\"2025-08-24T23:07:00\">1756069620</time><vehicle shortname=\"IC 544\" number=\"544\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC544\">BE.NMBS.IC544</vehicle><platform normal=\"1\">12</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC544</departureConnection></departure><departure id=\"11\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008819406\" id=\"BE.NMBS.008819406\" locationX=\"4.482076\" locationY=\"50.896456\" standardname=\"Brussels Airport - Zaventem\">Brussels Airport - Zaventem</station><time formatted=\"2025-08-24T23:09:00\">1756069740</time><vehicle shortname=\"IC 3722\" number=\"3722\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3722\">BE.NMBS.IC3722</vehicle><platform normal=\"1\">16</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3722</departureConnection></departure><departure id=\"12\" delay=\"60\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008812005\" id=\"BE.NMBS.008812005\" locationX=\"4.360846\" locationY=\"50.859663\" standardname=\"Brussel-Noord/Bruxelles-Nord\">Brussels-North</station><time formatted=\"2025-08-24T23:11:00\">1756069860</time><vehicle shortname=\"IC 3620\" number=\"3620\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3620\">BE.NMBS.IC3620</vehicle><platform normal=\"1\">8</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3620</departureConnection></departure><departure id=\"13\" delay=\"180\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008885001\" id=\"BE.NMBS.008885001\" locationX=\"3.396942\" locationY=\"50.613134\" standardname=\"Tournai\">Tournai</station><time formatted=\"2025-08-24T23:14:00\">1756070040</time><vehicle shortname=\"IC 1944\" number=\"1944\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC1944\">BE.NMBS.IC1944</vehicle><platform normal=\"1\">19</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC1944</departureConnection></departure><departure id=\"14\" delay=\"120\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008814209\" id=\"BE.NMBS.008814209\" locationX=\"4.335065\" locationY=\"50.599641\" standardname=\"Nivelles\">Nivelles</station><time formatted=\"2025-08-24T23:14:00\">1756070040</time><vehicle shortname=\"S1 1993\" number=\"1993\" type=\"S1\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S11993\">BE.NMBS.S11993</vehicle><platform normal=\"1\">21</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S11993</departureConnection></departure><departure id=\"15\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008895208\" id=\"BE.NMBS.008895208\" locationX=\"3.81441\" locationY=\"50.869102\" standardname=\"Zottegem\">Zottegem</station><time formatted=\"2025-08-24T23:16:00\">1756070160</time><vehicle shortname=\"S8 6594\" number=\"6594\" type=\"S8\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S86594\">BE.NMBS.S86594</vehicle><platform normal=\"1\">18</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S86594</departureConnection></departure><departure id=\"16\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008892007\" id=\"BE.NMBS.008892007\" locationX=\"3.710675\" locationY=\"51.035896\" standardname=\"Gent-Sint-Pieters\">Ghent-Sint-Pieters</station><time formatted=\"2025-08-24T23:24:00\">1756070640</time><vehicle shortname=\"IC 2244\" number=\"2244\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2244\">BE.NMBS.IC2244</vehicle><platform normal=\"1\">13</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC2244</departureConnection></departure><departure id=\"17\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008821006\" id=\"BE.NMBS.008821006\" locationX=\"4.421101\" locationY=\"51.2172\" standardname=\"Antwerpen-Centraal\">Antwerp-Central</station><time formatted=\"2025-08-24T23:27:00\">1756070820</time><vehicle shortname=\"IC 3322\" number=\"3322\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3322\">BE.NMBS.IC3322</vehicle><platform normal=\"1\">20</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3322</departureConnection></departure><departure id=\"18\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008891009\" id=\"BE.NMBS.008891009\" locationX=\"3.216726\" locationY=\"51.197226\" standardname=\"Brugge\">Bruges</station><time formatted=\"2025-08-24T23:28:00\">1756070880</time><vehicle shortname=\"IC 1544\" number=\"1544\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC1544\">BE.NMBS.IC1544</vehicle><platform normal=\"1\">15</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC1544</departureConnection></departure><departure id=\"19\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008882206\" id=\"BE.NMBS.008882206\" locationX=\"4.190609\" locationY=\"50.464974\" standardname=\"La Louvi\u00e8re-Sud\">La Louvi\u00e8re-Sud</station><time formatted=\"2025-08-24T23:30:00\">1756071000</time><vehicle shortname=\"IC 3444\" number=\"3444\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3444\">BE.NMBS.IC3444</vehicle><platform normal=\"1\">21</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3444</departureConnection></departure><departure id=\"20\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008863008\" id=\"BE.NMBS.008863008\" locationX=\"4.86222\" locationY=\"50.468794\" standardname=\"Namur\">Namur</station><time formatted=\"2025-08-24T23:32:00\">1756071120</time><vehicle shortname=\"IC 2123\" number=\"2123\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2123\">BE.NMBS.IC2123</vehicle><platform normal=\"1\">11</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC2123</departureConnection></departure><departure id=\"21\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008811007\" id=\"BE.NMBS.008811007\" locationX=\"4.378636\" locationY=\"50.878513\" standardname=\"Schaarbeek/Schaerbeek\">Schaarbeek/Schaerbeek</station><time formatted=\"2025-08-24T23:33:00\">1756071180</time><vehicle shortname=\"IC 3422\" number=\"3422\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC3422\">BE.NMBS.IC3422</vehicle><platform normal=\"1\">17</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/IC3422</departureConnection></departure><departure id=\"22\" delay=\"0\" canceled=\"0\" left=\"0\" isExtra=\"0\"><station URI=\"http://irail.be/stations/NMBS/008812005\" id=\"BE.NMBS.008812005\" locationX=\"4.360846\" locationY=\"50.859663\" standardname=\"Brussel-Noord/Bruxelles-Nord\">Brussels-North</station><time formatted=\"2025-08-24T23:48:00\">1756072080</time><vehicle shortname=\"S8 6572\" number=\"6572\" type=\"S8\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/S86572\">BE.NMBS.S86572</vehicle><platform normal=\"1\">14</platform><occupancy URI=\"http://api.irail.be/terms/unknown\">unknown</occupancy><departureConnection>http://irail.be/connections/8814001/20250824/S86572</departureConnection></departure></departures></liveboard>",
+          "status_code": 200
+        },
+        "endpoint": "get_liveboard",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 2036,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "BE.NMBS.008814001",
+        "alerts": "yes"
+      },
+      "payload_sanitized": {
+        "id": "BE.NMBS.008814001",
+        "alerts": "yes"
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: 'yes' is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Leuven",
+        "vehicle": "train"
+      },
+      "payload_sanitized": {
+        "station": "Leuven",
+        "vehicle": "train"
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Error calling tool 'get_liveboard': 1 validation error for call[call_get_liveboard]\nvehicle\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='train', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/unexpected_keyword_argument",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "BE.NMBS.008866001",
+        "date": "2025-08-25"
+      },
+      "payload_sanitized": {
+        "id": "BE.NMBS.008866001",
+        "date": "2025-08-25"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/liveboard/?id=BE.NMBS.008866001&date=2025-08-25",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1791,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Li\u00e8ge-Guillemins",
+        "time": 1500
+      },
+      "payload_sanitized": {
+        "station": "Li\u00e8ge-Guillemins",
+        "time": 1500
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: 1500 is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Antwerp-Central"
+      },
+      "payload_sanitized": {
+        "from_": "Antwerp-Central"
+      },
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/connections/?from=Antwerp-Central",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1694,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {},
+      "payload_sanitized": {},
+      "success": true,
+      "status_code": null,
+      "data": {
+        "error": "API request failed: 400 Client Error: Bad Request for url: https://api.irail.be/v1/connections/",
+        "success": false
+      },
+      "error": null,
+      "latency_ms": 1790,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Ghent-Sint-Pieters",
+        "to": "Brugge",
+        "results": "six"
+      },
+      "payload_sanitized": {
+        "from_": "Ghent-Sint-Pieters",
+        "to": "Brugge",
+        "results": "six"
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Input validation error: 'six' is not valid under any of the given schemas",
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "timesel": "whenever"
+      },
+      "payload_sanitized": {
+        "from_": "Leuven",
+        "to": "Mechelen",
+        "timesel": "whenever"
+      },
+      "success": true,
+      "status_code": 200,
+      "data": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "content": "<connections version=\"1.3\" timestamp=\"1756068507\"><connection id=\"0\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833001\" id=\"BE.NMBS.008833001\" locationX=\"4.715866\" locationY=\"50.88228\" standardname=\"Leuven\">Leuven</station><time formatted=\"2025-08-24T22:54:00\">1756068840</time><vehicle shortname=\"L 4143\" number=\"4143\" type=\"L\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/L4143\">BE.NMBS.L4143</vehicle><platform normal=\"1\">9</platform><stops number=\"6\"><stop id=\"0\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833175\" id=\"BE.NMBS.008833175\" locationX=\"4.701475\" locationY=\"50.92274\" standardname=\"Wijgmaal\">Wijgmaal</station><scheduledArrivalTime formatted=\"2025-08-24T22:59:00\">1756069140</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:00:00\">1756069200</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"1\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822525\" id=\"BE.NMBS.008822525\" locationX=\"4.638011\" locationY=\"50.958544\" standardname=\"Wespelaar-Tildonk\">Wespelaar-Tildonk</station><scheduledArrivalTime formatted=\"2025-08-24T23:04:00\">1756069440</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:05:00\">1756069500</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"2\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822517\" id=\"BE.NMBS.008822517\" locationX=\"4.613309\" locationY=\"50.966428\" standardname=\"Haacht\">Haacht</station><scheduledArrivalTime formatted=\"2025-08-24T23:07:00\">1756069620</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:08:00\">1756069680</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"3\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822475\" id=\"BE.NMBS.008822475\" locationX=\"4.5739\" locationY=\"50.981853\" standardname=\"Boortmeerbeek\">Boortmeerbeek</station><scheduledArrivalTime formatted=\"2025-08-24T23:11:00\">1756069860</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:12:00\">1756069920</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"4\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822459\" id=\"BE.NMBS.008822459\" locationX=\"4.537637\" locationY=\"50.997791\" standardname=\"Hever\">Hever</station><scheduledArrivalTime formatted=\"2025-08-24T23:15:00\">1756070100</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:16:00\">1756070160</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"5\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822426\" id=\"BE.NMBS.008822426\" locationX=\"4.513843\" locationY=\"51.008201\" standardname=\"Muizen\">Muizen</station><scheduledArrivalTime formatted=\"2025-08-24T23:18:00\">1756070280</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:19:00\">1756070340</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop></stops><departureConnection>http://irail.be/connections/8833001/20250824/L4143</departureConnection><direction><![CDATA[Mechelen]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822004\" id=\"BE.NMBS.008822004\" locationX=\"4.482785\" locationY=\"51.017648\" standardname=\"Mechelen\">Mechelen</station><time formatted=\"2025-08-24T23:23:00\">1756070580</time><vehicle shortname=\"L 4143\" number=\"4143\" type=\"L\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/L4143\">BE.NMBS.L4143</vehicle><platform normal=\"1\">5</platform><direction><![CDATA[Mechelen]]></direction><departureConnection>http://irail.be/connections/8822004/20250824/L4143</departureConnection></arrival><duration>1740</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"1\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833001\" id=\"BE.NMBS.008833001\" locationX=\"4.715866\" locationY=\"50.88228\" standardname=\"Leuven\">Leuven</station><time formatted=\"2025-08-24T23:24:00\">1756070640</time><vehicle shortname=\"IC 2644\" number=\"2644\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2644\">BE.NMBS.IC2644</vehicle><platform normal=\"0\">A</platform><stops number=\"1\"><stop id=\"0\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008819406\" id=\"BE.NMBS.008819406\" locationX=\"4.482076\" locationY=\"50.896456\" standardname=\"Brussels Airport - Zaventem\">Brussels Airport - Zaventem</station><scheduledArrivalTime formatted=\"2025-08-24T23:39:00\">1756071540</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-24T23:41:00\">1756071660</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop></stops><departureConnection>http://irail.be/connections/8833001/20250824/IC2644</departureConnection><direction><![CDATA[Antwerp-Central]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822004\" id=\"BE.NMBS.008822004\" locationX=\"4.482785\" locationY=\"51.017648\" standardname=\"Mechelen\">Mechelen</station><time formatted=\"2025-08-24T23:52:00\">1756072320</time><vehicle shortname=\"IC 2644\" number=\"2644\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2644\">BE.NMBS.IC2644</vehicle><platform normal=\"1\">11</platform><direction><![CDATA[Antwerp-Central]]></direction><departureConnection>http://irail.be/connections/8822004/20250824/IC2644</departureConnection></arrival><duration>1680</duration><remarks number=\"0\"></remarks><alerts number=\"1\"><alert id=\"0\"><header><![CDATA[Brux.-Nord/Brus.-Noord - Louvain / Leuven]]></header><description><![CDATA[During the weekend of 23-24/08 Infrabel is working on the track. The route of this train change. The travel planner takes these changes into account.]]></description><lead>During the weekend of 23-24/08 Infrabel is working on the track</lead><startTime formatted=\"2025-08-23T03:00:00\">1755910800</startTime><endTime formatted=\"2025-08-24T23:59:00\">1756072740</endTime></alert></alerts></connection><connection id=\"2\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833001\" id=\"BE.NMBS.008833001\" locationX=\"4.715866\" locationY=\"50.88228\" standardname=\"Leuven\">Leuven</station><time formatted=\"2025-08-24T23:54:00\">1756072440</time><vehicle shortname=\"IC 2645\" number=\"2645\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2645\">BE.NMBS.IC2645</vehicle><platform normal=\"0\">4</platform><stops number=\"1\"><stop id=\"0\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008819406\" id=\"BE.NMBS.008819406\" locationX=\"4.482076\" locationY=\"50.896456\" standardname=\"Brussels Airport - Zaventem\">Brussels Airport - Zaventem</station><scheduledArrivalTime formatted=\"2025-08-25T00:09:00\">1756073340</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T00:12:00\">1756073520</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop></stops><departureConnection>http://irail.be/connections/8833001/20250824/IC2645</departureConnection><direction><![CDATA[Mechelen]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822004\" id=\"BE.NMBS.008822004\" locationX=\"4.482785\" locationY=\"51.017648\" standardname=\"Mechelen\">Mechelen</station><time formatted=\"2025-08-25T00:23:00\">1756074180</time><vehicle shortname=\"IC 2645\" number=\"2645\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2645\">BE.NMBS.IC2645</vehicle><platform normal=\"1\">12</platform><direction><![CDATA[Mechelen]]></direction><departureConnection>http://irail.be/connections/8822004/20250825/IC2645</departureConnection></arrival><duration>1740</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"3\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833001\" id=\"BE.NMBS.008833001\" locationX=\"4.715866\" locationY=\"50.88228\" standardname=\"Leuven\">Leuven</station><time formatted=\"2025-08-25T05:06:00\">1756091160</time><vehicle shortname=\"L 2755\" number=\"2755\" type=\"L\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/L2755\">BE.NMBS.L2755</vehicle><platform normal=\"1\">5</platform><stops number=\"7\"><stop id=\"0\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833175\" id=\"BE.NMBS.008833175\" locationX=\"4.701475\" locationY=\"50.92274\" standardname=\"Wijgmaal\">Wijgmaal</station><scheduledArrivalTime formatted=\"2025-08-25T05:11:00\">1756091460</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:11:00\">1756091460</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"1\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822533\" id=\"BE.NMBS.008822533\" locationX=\"4.66301\" locationY=\"50.944251\" standardname=\"Hambos\">Hambos</station><scheduledArrivalTime formatted=\"2025-08-25T05:15:00\">1756091700</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:15:00\">1756091700</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"2\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822525\" id=\"BE.NMBS.008822525\" locationX=\"4.638011\" locationY=\"50.958544\" standardname=\"Wespelaar-Tildonk\">Wespelaar-Tildonk</station><scheduledArrivalTime formatted=\"2025-08-25T05:18:00\">1756091880</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:18:00\">1756091880</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"3\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822517\" id=\"BE.NMBS.008822517\" locationX=\"4.613309\" locationY=\"50.966428\" standardname=\"Haacht\">Haacht</station><scheduledArrivalTime formatted=\"2025-08-25T05:21:00\">1756092060</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:22:00\">1756092120</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"4\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822475\" id=\"BE.NMBS.008822475\" locationX=\"4.5739\" locationY=\"50.981853\" standardname=\"Boortmeerbeek\">Boortmeerbeek</station><scheduledArrivalTime formatted=\"2025-08-25T05:25:00\">1756092300</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:26:00\">1756092360</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"5\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822459\" id=\"BE.NMBS.008822459\" locationX=\"4.537637\" locationY=\"50.997791\" standardname=\"Hever\">Hever</station><scheduledArrivalTime formatted=\"2025-08-25T05:29:00\">1756092540</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:30:00\">1756092600</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"6\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822426\" id=\"BE.NMBS.008822426\" locationX=\"4.513843\" locationY=\"51.008201\" standardname=\"Muizen\">Muizen</station><scheduledArrivalTime formatted=\"2025-08-25T05:33:00\">1756092780</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:33:00\">1756092780</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop></stops><departureConnection>http://irail.be/connections/8833001/20250825/L2755</departureConnection><direction><![CDATA[Sint-Niklaas]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822004\" id=\"BE.NMBS.008822004\" locationX=\"4.482785\" locationY=\"51.017648\" standardname=\"Mechelen\">Mechelen</station><time formatted=\"2025-08-25T05:38:00\">1756093080</time><vehicle shortname=\"L 2755\" number=\"2755\" type=\"L\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/L2755\">BE.NMBS.L2755</vehicle><platform normal=\"1\">2</platform><direction><![CDATA[Sint-Niklaas]]></direction><departureConnection>http://irail.be/connections/8822004/20250825/L2755</departureConnection></arrival><duration>1920</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"4\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833001\" id=\"BE.NMBS.008833001\" locationX=\"4.715866\" locationY=\"50.88228\" standardname=\"Leuven\">Leuven</station><time formatted=\"2025-08-25T05:24:00\">1756092240</time><vehicle shortname=\"IC 2626\" number=\"2626\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2626\">BE.NMBS.IC2626</vehicle><platform normal=\"1\">7</platform><stops number=\"1\"><stop id=\"0\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008819406\" id=\"BE.NMBS.008819406\" locationX=\"4.482076\" locationY=\"50.896456\" standardname=\"Brussels Airport - Zaventem\">Brussels Airport - Zaventem</station><scheduledArrivalTime formatted=\"2025-08-25T05:39:00\">1756093140</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:41:00\">1756093260</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop></stops><departureConnection>http://irail.be/connections/8833001/20250825/IC2626</departureConnection><direction><![CDATA[Antwerp-Central]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822004\" id=\"BE.NMBS.008822004\" locationX=\"4.482785\" locationY=\"51.017648\" standardname=\"Mechelen\">Mechelen</station><time formatted=\"2025-08-25T05:52:00\">1756093920</time><vehicle shortname=\"IC 2626\" number=\"2626\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC2626\">BE.NMBS.IC2626</vehicle><platform normal=\"1\">11</platform><direction><![CDATA[Antwerp-Central]]></direction><departureConnection>http://irail.be/connections/8822004/20250825/IC2626</departureConnection></arrival><duration>1680</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection><connection id=\"5\"><departure delay=\"0\" canceled=\"0\" left=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833001\" id=\"BE.NMBS.008833001\" locationX=\"4.715866\" locationY=\"50.88228\" standardname=\"Leuven\">Leuven</station><time formatted=\"2025-08-25T05:46:00\">1756093560</time><vehicle shortname=\"IC 4127\" number=\"4127\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC4127\">BE.NMBS.IC4127</vehicle><platform normal=\"1\">8</platform><stops number=\"4\"><stop id=\"0\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008833175\" id=\"BE.NMBS.008833175\" locationX=\"4.701475\" locationY=\"50.92274\" standardname=\"Wijgmaal\">Wijgmaal</station><scheduledArrivalTime formatted=\"2025-08-25T05:51:00\">1756093860</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:52:00\">1756093920</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"1\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822525\" id=\"BE.NMBS.008822525\" locationX=\"4.638011\" locationY=\"50.958544\" standardname=\"Wespelaar-Tildonk\">Wespelaar-Tildonk</station><scheduledArrivalTime formatted=\"2025-08-25T05:57:00\">1756094220</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T05:57:00\">1756094220</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"2\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822517\" id=\"BE.NMBS.008822517\" locationX=\"4.613309\" locationY=\"50.966428\" standardname=\"Haacht\">Haacht</station><scheduledArrivalTime formatted=\"2025-08-25T06:00:00\">1756094400</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T06:01:00\">1756094460</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop><stop id=\"3\" arrived=\"0\" left=\"0\" isExtraStop=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822475\" id=\"BE.NMBS.008822475\" locationX=\"4.5739\" locationY=\"50.981853\" standardname=\"Boortmeerbeek\">Boortmeerbeek</station><scheduledArrivalTime formatted=\"2025-08-25T06:04:00\">1756094640</scheduledArrivalTime><arrivalCanceled>0</arrivalCanceled><scheduledDepartureTime formatted=\"2025-08-25T06:05:00\">1756094700</scheduledDepartureTime><arrivalDelay>0</arrivalDelay><departureDelay>0</departureDelay><departureCanceled>0</departureCanceled><platform normal=\"1\">?</platform></stop></stops><departureConnection>http://irail.be/connections/8833001/20250825/IC4127</departureConnection><direction><![CDATA[Ghent-Sint-Pieters]]></direction><occupancy URI=\"http://api.irail.be/terms/low\">low</occupancy></departure><arrival delay=\"0\" canceled=\"0\" arrived=\"0\" walking=\"0\"><station URI=\"http://irail.be/stations/NMBS/008822004\" id=\"BE.NMBS.008822004\" locationX=\"4.482785\" locationY=\"51.017648\" standardname=\"Mechelen\">Mechelen</station><time formatted=\"2025-08-25T06:12:00\">1756095120</time><vehicle shortname=\"IC 4127\" number=\"4127\" type=\"IC\" locationX=\"0\" locationY=\"0\" URI=\"http://irail.be/vehicle/IC4127\">BE.NMBS.IC4127</vehicle><platform normal=\"1\">6</platform><direction><![CDATA[Ghent-Sint-Pieters]]></direction><departureConnection>http://irail.be/connections/8822004/20250825/IC4127</departureConnection></arrival><duration>1560</duration><remarks number=\"0\"></remarks><alerts number=\"0\"></alerts></connection></connections>",
+          "status_code": 200
+        },
+        "endpoint": "get_connections",
+        "method": "GET"
+      },
+      "error": null,
+      "latency_ms": 2957,
+      "category": "negative"
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brussels-Airport-Zaventem",
+        "to": "Brussels-Central",
+        "via": "Brussels-North"
+      },
+      "payload_sanitized": {
+        "from_": "Brussels-Airport-Zaventem",
+        "to": "Brussels-Central",
+        "via": "Brussels-North"
+      },
+      "success": false,
+      "status_code": null,
+      "data": null,
+      "error_type": "validation",
+      "error": "Error calling tool 'get_connections': 1 validation error for call[call_get_connections]\nvia\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='Brussels-North', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/unexpected_keyword_argument",
+      "category": "negative"
+    }
+  ]
+}

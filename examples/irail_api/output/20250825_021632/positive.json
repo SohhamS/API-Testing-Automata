@@ -1,0 +1,138 @@
+{
+  "testcases": [
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json",
+        "lang": "en-US"
+      },
+      "description": "Request with all optional parameters using common valid values."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {},
+      "description": "Request with no parameters, as none are required. This is a typical real-world payload."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "xml"
+      },
+      "description": "Request with only the 'format' parameter specified."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": "fr"
+      },
+      "description": "Request with only the 'lang' parameter specified."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json",
+        "lang": "es"
+      },
+      "description": "Alternative valid combination of optional parameters."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Brussels-Central",
+        "id": "BE.NMBS.008813003",
+        "date": "250825",
+        "time": "1430",
+        "arrdep": "departure",
+        "lang": "en",
+        "format": "json",
+        "alerts": true
+      },
+      "description": "Request with all optional parameters using valid, realistic values for departures from Brussels-Central."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {},
+      "description": "Request with no parameters, which should return a default liveboard as no parameters are required."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Ghent-Sint-Pieters",
+        "arrdep": "arrival"
+      },
+      "description": "Typical real-world payload: requesting arrivals for a station by name."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "BE.NMBS.008821006",
+        "lang": "nl",
+        "alerts": false
+      },
+      "description": "Alternative valid combination: request by station ID with a specific language and alerts disabled."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Antwerp-Central",
+        "date": "260825",
+        "time": "0001"
+      },
+      "description": "Request using boundary values for time (just after midnight) for the next day."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brussels-Central",
+        "to": "Antwerp-Central",
+        "date": "250825",
+        "time": "1500",
+        "timesel": "departure",
+        "lang": "en",
+        "format": "json",
+        "typeOfTransport": "trains,bus",
+        "alerts": true,
+        "results": 5
+      },
+      "description": "Request with all required and optional parameters for a specific trip."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Ghent-Sint-Pieters",
+        "to": "Brugge"
+      },
+      "description": "Request with only the required parameters ('from' and 'to')."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Li\u00e8ge-Guillemins",
+        "to": "Namur",
+        "time": "2359",
+        "results": 1
+      },
+      "description": "Request using boundary values for time (last minute of the day) and results (minimum)."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "date": "260825",
+        "timesel": "arrival",
+        "lang": "nl"
+      },
+      "description": "Alternative valid combination: planning a trip for tomorrow to arrive at a certain time, in Dutch."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Charleroi-Central",
+        "to": "Brussels-Midi",
+        "timesel": "departure"
+      },
+      "description": "Typical real-world payload to find the next available connections from one station to another."
+    }
+  ]
+}

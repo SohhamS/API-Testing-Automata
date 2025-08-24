@@ -1,0 +1,122 @@
+{
+  "testcases": [
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "station_id": 12345
+      },
+      "description": "Request with an extra, unexpected parameter 'station_id'."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": 123
+      },
+      "description": "Request with the wrong data type for 'format' (number instead of string)."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "lang": true
+      },
+      "description": "Request with the wrong data type for 'lang' (boolean instead of string)."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "invalid-format"
+      },
+      "description": "Request with an unrecognized value for the 'format' parameter."
+    },
+    {
+      "endpoint": "get_stations",
+      "payload": {
+        "format": "json",
+        "lang": [
+          "en",
+          "fr"
+        ]
+      },
+      "description": "Request with the wrong data type for 'lang' (array instead of string)."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Brussels-Midi",
+        "arrdep": "sideways"
+      },
+      "description": "Request with an invalid value for the 'arrdep' parameter, which should be 'arrival' or 'departure'."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "BE.NMBS.008814001",
+        "alerts": "yes"
+      },
+      "description": "Request with the wrong data type for 'alerts' (string instead of boolean)."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Leuven",
+        "vehicle": "train"
+      },
+      "description": "Request with an extra, unexpected parameter 'vehicle'."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "id": "BE.NMBS.008866001",
+        "date": "2025-08-25"
+      },
+      "description": "Request with an invalid format for the 'date' parameter (YYYY-MM-DD instead of DDMMYY)."
+    },
+    {
+      "endpoint": "get_liveboard",
+      "payload": {
+        "station": "Li\u00e8ge-Guillemins",
+        "time": 1500
+      },
+      "description": "Request with the wrong data type for 'time' (number instead of string)."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Antwerp-Central"
+      },
+      "description": "Request missing one required parameter: 'to'."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {},
+      "description": "Request missing all required parameters ('from' and 'to')."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Ghent-Sint-Pieters",
+        "to": "Brugge",
+        "results": "six"
+      },
+      "description": "Request with the wrong data type for 'results' (string instead of integer)."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Leuven",
+        "to": "Mechelen",
+        "timesel": "whenever"
+      },
+      "description": "Request with an invalid value for the 'timesel' parameter, which should be 'departure' or 'arrival'."
+    },
+    {
+      "endpoint": "get_connections",
+      "payload": {
+        "from": "Brussels-Airport-Zaventem",
+        "to": "Brussels-Central",
+        "via": "Brussels-North"
+      },
+      "description": "Request with an extra, unexpected parameter 'via'."
+    }
+  ]
+}
