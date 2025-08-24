@@ -1,4 +1,4 @@
-# API to MCP Generator
+# API Testing Automata
 
 A powerful tool for automatically generating Model Context Protocol (MCP) servers from API specifications. This system allows you to quickly convert any API into an MCP-compliant server that can be used with AI agents and LLM applications.
 
